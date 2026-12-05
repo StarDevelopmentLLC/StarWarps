@@ -1,12 +1,12 @@
 package com.stardevllc.starwarps.commands;
 
+import com.stardevllc.minecraft.actors.Actors;
+import com.stardevllc.minecraft.command.CommandContext;
+import com.stardevllc.minecraft.plugin.ExtendedJavaPlugin;
 import com.stardevllc.starwarps.StarWarps;
 import com.stardevllc.starwarps.StarWarps.DeleteWarpInfo;
 import com.stardevllc.starwarps.StarWarps.DeleteWarpStatus;
 import com.stardevllc.starwarps.Warp;
-import com.stardevllc.minecraft.actors.Actors;
-import com.stardevllc.minecraft.command.flags.FlagResult;
-import com.stardevllc.minecraft.plugin.ExtendedJavaPlugin;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -20,7 +20,9 @@ public class DelWarpCommand extends BaseCommand {
     }
     
     @Override
-    public boolean execute(CommandSender sender, String label, String[] args, FlagResult flagResults) {
+    public boolean execute(CommandContext context) {
+        String[] args = context.args();
+        CommandSender sender = context.sender();
         if (!(args.length > 0)) {
             plugin.getColors().coloredLegacy(sender, "&cYou must provide a warp name.");
             return true;
@@ -55,7 +57,9 @@ public class DelWarpCommand extends BaseCommand {
     }
     
     @Override
-    public List<String> getCompletions(CommandSender sender, String label, String[] args, FlagResult flagResults) {
+    public List<String> getCompletions(CommandContext context) {
+        String[] args = context.args();
+        CommandSender sender = context.sender();
         if (args.length != 1) {
             return List.of();
         }

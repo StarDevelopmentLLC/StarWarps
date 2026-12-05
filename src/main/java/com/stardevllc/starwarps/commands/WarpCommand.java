@@ -1,6 +1,6 @@
 package com.stardevllc.starwarps.commands;
 
-import com.stardevllc.minecraft.command.flags.FlagResult;
+import com.stardevllc.minecraft.command.CommandContext;
 import com.stardevllc.minecraft.plugin.ExtendedJavaPlugin;
 import com.stardevllc.starwarps.StarWarps;
 import com.stardevllc.starwarps.Warp;
@@ -17,7 +17,9 @@ public class WarpCommand extends BaseCommand {
     }
     
     @Override
-    public boolean execute(CommandSender sender, String label, String[] args, FlagResult flagResults) {
+    public boolean execute(CommandContext context) {
+        String[] args = context.args();
+        CommandSender sender = context.sender();
         Player player = (Player) sender;
         if (args.length == 0) {
             Collection<Warp> warps = new ArrayList<>(StarWarps.getWarps().values());
@@ -60,7 +62,9 @@ public class WarpCommand extends BaseCommand {
     }
     
     @Override
-    public List<String> getCompletions(CommandSender sender, String label, String[] args, FlagResult flagResults) {
+    public List<String> getCompletions(CommandContext context) {
+        String[] args = context.args();
+        CommandSender sender = context.sender();
         if (args.length != 1) {
             return List.of();
         }
